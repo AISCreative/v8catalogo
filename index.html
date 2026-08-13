@@ -80,6 +80,24 @@ button{font:inherit;color:inherit}
  .location-meta{grid-template-columns:1fr}.location-number{font-size:3rem}.location-main h3{font-size:3.2rem}
 }
 
+
+/* ===== V5.3 · LOCALES + SUGERENCIAS ===== */
+.suggestion-product{min-height:0}.suggestion-product .v5-photo{height:245px}.suggestion-product .v5-productbody{min-height:118px}.suggestion-product .v5-photo label{max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.suggestions-view{padding-bottom:120px}.suggestions-grid .v5-product{cursor:pointer}
+
+.suggestions-section-top{display:flex;align-items:center;justify-content:space-between;gap:18px}.suggestions-section-top .v5-close{flex:0 0 auto}.suggestions-section-top h2{margin-top:8px}
+
+.v5-bottom .v8-pulse{position:relative;width:58px;height:58px;border-radius:17px;display:grid;place-items:center;font:italic 900 1.25rem Impact;background:linear-gradient(135deg,var(--red),var(--pink));box-shadow:0 10px 35px rgba(255,23,56,.28);cursor:pointer;animation:v8Pulse 1.65s ease-in-out infinite}
+.v5-bottom .v8-pulse::before{content:"";position:absolute;inset:-5px;border:1px solid rgba(255,23,56,.42);border-radius:20px;animation:v8Ring 1.65s ease-out infinite}
+@keyframes v8Pulse{0%,100%{transform:scale(1);box-shadow:0 10px 35px rgba(255,23,56,.25)}50%{transform:scale(1.08);box-shadow:0 12px 48px rgba(255,23,56,.55)}}
+@keyframes v8Ring{0%{transform:scale(.92);opacity:.8}80%,100%{transform:scale(1.28);opacity:0}}
+.suggestions-view{min-height:100%;padding:42px 7vw 110px;background:radial-gradient(circle at 80% 0,rgba(255,0,140,.10),transparent 28%),#080809}
+.suggestions-head{max-width:1100px;margin:0 auto 28px}.suggestions-kicker{font-size:.58rem;letter-spacing:.3em;color:var(--cyan);font-weight:900}.suggestions-head h2{font:900 clamp(2.6rem,6vw,5.4rem)/.85 Impact,Arial Black,sans-serif;letter-spacing:-.045em;margin:12px 0}.suggestions-head h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.7)}.suggestions-head p{max-width:650px;color:#777;line-height:1.6;font-size:.78rem}
+.suggestion-group{max-width:1100px;margin:0 auto 34px}.suggestion-group-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:14px}.suggestion-group-head h3{font:900 2rem/1 Impact,Arial Black,sans-serif}.suggestion-group-head span{font-size:.52rem;color:#666;letter-spacing:.16em}.suggestions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.suggestion-card{position:relative;overflow:hidden;min-height:245px;border:1px solid rgba(255,255,255,.09);border-radius:22px;background:#101012;cursor:pointer;text-align:left}.suggestion-photo{height:145px;background:#151518 center/cover no-repeat}.suggestion-photo .v5-placeholder{font-size:4rem}.suggestion-info{padding:15px}.suggestion-info h4{font-size:1rem;margin-bottom:6px}.suggestion-info p{font-size:.62rem;color:#777;line-height:1.45}.suggestion-info>b{display:block;margin-top:10px;color:#fff;font-size:.75rem}.suggestion-tag{position:absolute;left:10px;top:10px;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.62);font-size:.45rem;font-weight:900;letter-spacing:.1em}
+.location-visual{height:255px;position:relative;overflow:hidden;background:#171719}.location-visual>img{width:100%;height:100%;object-fit:cover;display:block}.location-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.7))}.location-map{position:absolute;right:16px;bottom:16px;width:155px;height:105px;border:2px solid rgba(255,255,255,.85);border-radius:15px;overflow:hidden;z-index:5;background:#111;box-shadow:0 10px 35px rgba(0,0,0,.55);cursor:pointer}.location-map iframe{width:100%;height:100%;border:0;pointer-events:none;filter:saturate(.8) contrast(1.05)}.location-map::after{content:"↗  AMPLIAR MAPA";position:absolute;left:0;right:0;bottom:0;padding:6px;background:rgba(0,0,0,.72);font-size:.42rem;font-weight:900;letter-spacing:.12em;text-align:center}.location-map-modal{display:none;position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.88);backdrop-filter:blur(18px);align-items:center;justify-content:center;padding:20px}.location-map-modal.show{display:flex}.location-map-large{width:min(900px,94vw);height:min(72vh,650px);background:#101012;border:1px solid rgba(255,255,255,.14);border-radius:24px;overflow:hidden;position:relative;box-shadow:0 35px 100px #000}.location-map-large iframe{width:100%;height:100%;border:0}.location-map-close{position:absolute;right:15px;top:15px;width:45px;height:45px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(10,10,10,.82);color:#fff;font-size:1.6rem;cursor:pointer;z-index:2}
+.location-card{min-height:0}.location-main{min-height:0}.location-address{margin-top:12px;color:#aaa;font-size:.7rem}.location-actions{display:flex;gap:10px;margin-top:20px}.location-actions button{padding:11px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.12);background:#151518;color:#fff;font-size:.58rem;font-weight:900;cursor:pointer}
+@media(max-width:900px){.suggestions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.suggestions-view{padding:25px 16px 100px}.suggestions-grid{grid-template-columns:1fr}.location-map{width:135px;height:92px;right:10px;bottom:10px}.location-visual{height:225px}}
+
 @media(max-width:900px){.v5-hero{padding:9vw 7vw}.v5-giant{display:none}.v5-catgrid{grid-template-columns:1fr 1fr}.v5-cat,.v5-cat:nth-child(n){grid-column:span 1;height:220px}.v5-products{grid-template-columns:repeat(2,minmax(0,1fr))}.v5-photo{height:230px}}
 @media(max-width:560px){.v5-live{display:none}.v5-top{padding:0 15px}.v5-explore,.v5-menu{padding-left:16px;padding-right:16px}.v5-heading p{display:none}.v5-catgrid{grid-template-columns:1fr}.v5-cat,.v5-cat:nth-child(n){grid-column:span 1;height:230px}.v5-products{grid-template-columns:1fr}.v5-photo{height:300px}.v5-bottom{gap:2px}.v5-bottom button{min-width:62px}.modalbox{grid-template-columns:1fr}.modalimg{height:48vh;min-height:0}.modalinfo{padding:25px}}
 
@@ -281,6 +299,8 @@ button{font:inherit;color:inherit}
     </div>
   </div>
 
+  <div class="location-map-modal" id="mapModal" onclick="closeMap(event)"><div class="location-map-large"><button class="location-map-close" onclick="closeMap(event)">×</button><iframe id="mapLargeFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
+
   <div class="overlay" id="login">
     <div class="login">
       <div class="loginmark">V8</div><h2>ADMIN</h2>
@@ -323,10 +343,24 @@ const MASTER=[
 {name:'MENÚ V8',desc:'Tu smash + patatas + bebida.',price:'14,50 €'},
 {name:'MENÚ DOBLE V8',desc:'Doble smash + patatas + bebida.',price:'18,00 €'}]}
 ];
-let data=JSON.parse(localStorage.getItem(KEY)||'null')||MASTER;
-let active=null,adminSec=0,view='home';
-function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+const DEFAULT_LOCATIONS=[{id:'barcelona',name:'BARCELONA',city:'Barcelona',status:'ABIERTO PRÓXIMAMENTE',subtitle:'PRIMERA PARADA V8 · BARCELONA, CATALUNYA',format:'Smash Burger',address:'Barcelona, Catalunya',opening:'Estamos preparando el local. Muy pronto publicaremos la dirección exacta, horario y la fecha de apertura.',img:'',mapQuery:'Barcelona, Spain'}];
+const DEFAULT_V8_SUGGESTIONS=[{name:'V8 SMASH',desc:'Nuestra smash de la casa: queso gouda, bacon crujiente y salsa V8.',price:'12,50 €',tag:'V8 ORIGINAL',img:''},{name:'MENÚ V8',desc:'Smash + patatas + bebida. La forma más fácil de entrar en modo V8.',price:'14,50 €',tag:'V8 MENU',img:''},{name:'SANTO GRIAL',desc:'Una de las favoritas: cheddar, lechuga, cebolla, pepinillos y salsa mil islas.',price:'12,50 €',tag:'BEST SELLER',img:''}];
+const DEFAULT_LOCAL_SUGGESTIONS=[{name:'PATATAS V8',desc:'Patatas crujientes para acompañar tu smash.',price:'4,50 €',tag:'DEL LOCAL',img:''},{name:'FINGERS CRUJIENTES',desc:'Tiras de pollo marinado con rebozado casero.',price:'7,00 €',tag:'DEL LOCAL',img:''}];
+let saved=JSON.parse(localStorage.getItem(KEY)||'null');
+let data=(saved&&Array.isArray(saved.data))?saved.data:MASTER.map(x=>({...x,items:x.items.map(y=>({...y}))}));
+let locations=(saved&&Array.isArray(saved.locations))?saved.locations:DEFAULT_LOCATIONS.map(x=>({...x}));
+let v8Suggestions=(saved&&Array.isArray(saved.v8Suggestions))?saved.v8Suggestions:DEFAULT_V8_SUGGESTIONS.map(x=>({...x}));
+let localSuggestions=(saved&&Array.isArray(saved.localSuggestions))?saved.localSuggestions:DEFAULT_LOCAL_SUGGESTIONS.map(x=>({...x}));
+let active=null,adminSec=0,adminTab='p0',view='home';
+function save(){localStorage.setItem(KEY,JSON.stringify({data,locations,v8Suggestions,localSuggestions}));}
 function esc(s){return String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+
+function nav(activeNav){return `<nav class="v5-bottom"><button class="${activeNav==='home'?'active':''}" onclick="v5Home()"><span>⌂</span><small>INICIO</small></button><button class="v8-pulse" onclick="v5Suggestions()" aria-label="Sugerencias V8">V8</button><button class="${activeNav==='locations'?'active':''}" onclick="v5Locations()"><span>⌖</span><small>LOCALES</small></button></nav>`}
+function suggestionsCards(arr){return (arr||[]).map((x,i)=>`<article class="v5-product suggestion-product" onclick="openSuggestion('${i}',${arr===v8Suggestions?'true':'false'})"><div class="v5-photo">${x.img?`<img src="${x.img}" alt="${esc(x.name)}">`:`<div class="v5-placeholder">🍔</div>`}${x.tag?`<label>${esc(x.tag)}</label>`:''}<span class="v5-index">${String(i+1).padStart(2,'0')}</span><button onclick="event.stopPropagation();openSuggestion('${i}',${arr===v8Suggestions?'true':'false'})">↗</button></div><div class="v5-productbody"><div><h3>${esc(x.name)}</h3><p>${esc(x.desc||'')}</p></div><b>${esc(x.price||'')}</b></div></article>`).join('')}
+function v5Suggestions(){view='suggestions';active=null;render();document.querySelector('.v5-scroll')?.scrollTo({top:0,behavior:'instant'})}
+function openMap(url){document.getElementById('mapLargeFrame').src=url;document.getElementById('mapModal').classList.add('show')}
+function closeMap(e){if(e&&e.target&&e.target.id==='mapLargeFrame')return;document.getElementById('mapModal').classList.remove('show')}
+function openSuggestion(i,isV8){const x=(isV8?v8Suggestions:localSuggestions)[i];if(!x)return;document.getElementById('mi').src=x.img||'';document.getElementById('mn').textContent=x.name||'';document.getElementById('mc').textContent=x.tag||'SUGERENCIA';document.getElementById('md').textContent=x.desc||'';document.getElementById('mp').textContent=x.price||'';document.getElementById('mb').textContent=x.tag||'';document.getElementById('mb').style.display=x.tag?'inline-flex':'none';document.getElementById('modal').classList.add('show')}
 
 function render(){
   const root=document.getElementById('v5App');
@@ -335,51 +369,14 @@ function render(){
   // HOME: solo categorías. No hay una segunda barra de categorías.
   if(view==='locations'){
     root.innerHTML=`
-      <div class="v5-shell">
-        <header class="v5-top">
-          <button class="v5-brand" onclick="v5Home()"><span class="v5-v8">V8</span><span class="v5-brandtext"><b>SMASH</b><small>BURGER</small></span></button>
-          <div class="v5-live"><i></i> LOCALES</div>
-          <button class="v5-gear" onclick="openLogin()">⚙</button>
-        </header>
-        <main class="v5-scroll">
-          <section class="locations-view">
-            <div class="locations-head">
-              <span class="locations-kicker">V8 SMASH BURGER · NUESTRAS PARADAS</span>
-              <h2>ENCUÉNTRANOS<br><em>PRONTO.</em></h2>
-              <p>Estamos preparando nuevas paradas para llevar el smash de V8 a más sitios. Aquí encontrarás nuestros locales, su estado y toda la información cuando estén listos.</p>
-            </div>
-            <div class="locations-grid">
-              <article class="location-card">
-                <div class="location-decoration">V8</div>
-                <div class="location-main">
-                  <div>
-                    <div class="location-top">
-                      <span class="location-status"><i></i> ABIERTO PRÓXIMAMENTE</span>
-                      <span class="location-number">01</span>
-                    </div>
-                    <h3>BARCELONA <span>·</span></h3>
-                    <div class="location-sub">PRIMERA PARADA V8 · BARCELONA, CATALUNYA</div>
-                    <div class="location-meta">
-                      <div><small>ESTADO</small><b>Próximamente</b></div>
-                      <div><small>CIUDAD</small><b>Barcelona</b></div>
-                      <div><small>FORMATO</small><b>Smash Burger</b></div>
-                    </div>
-                    <div class="location-coming"><strong>Estamos preparando el local.</strong> Muy pronto publicaremos la dirección exacta, horario y la fecha de apertura. Guarda V8 en tu radar.</div>
-                  </div>
-                  <div style="display:flex;align-items:center;gap:10px;color:#555;font-size:.5rem;letter-spacing:.16em;font-weight:900">V8 SMASH BURGER <span style="color:var(--red)">●</span> BARCELONA</div>
-                </div>
-              </article>
-            </div>
-          </section>
-        </main>
-        <nav class="v5-bottom">
-          <button onclick="v5Home()"><span>⌂</span><small>INICIO</small></button>
-          <button class="active" onclick="v5Locations()"><span>⌖</span><small>LOCALES</small></button>
-          <div>V8</div>
-          <button onclick="openLogin()"><span>⚙</span><small>ADMIN</small></button>
-        </nav>
-      </div>`;
-    return;
+      <div class="v5-shell"><header class="v5-top">
+        <button class="v5-brand" onclick="v5Home()"><span class="v5-v8">V8</span><span class="v5-brandtext"><b>SMASH</b><small>BURGER</small></span></button><div class="v5-live"><i></i> LOCALES</div><button class="v5-gear" onclick="openLogin()">⚙</button>
+      </header><main class="v5-scroll"><section class="locations-view"><div class="locations-head"><span class="locations-kicker">V8 SMASH BURGER · NUESTRAS PARADAS</span><h2>ENCUÉNTRANOS<br><em>PRONTO.</em></h2><p>Descubre dónde estamos, qué viene próximamente y las recomendaciones de cada local.</p></div><div class="locations-grid">${locations.map((l,i)=>{const q=encodeURIComponent(l.mapQuery||l.address||l.city||'Barcelona, Spain');const map=`https://www.google.com/maps?q=${q}&output=embed`;return `<article class="location-card"><div class="location-visual">${l.img?`<img src="${l.img}" alt="${esc(l.name)}">`:`<div class="v5-placeholder">V8</div>`}<div class="location-map" onclick="openMap('${map.replace(/'/g,"\\'")}')"><iframe src="${map}" loading="lazy"></iframe></div></div><div class="location-main"><div><div class="location-top"><span class="location-status"><i></i> ${esc(l.status)}</span><span class="location-number">${String(i+1).padStart(2,'0')}</span></div><h3>${esc(l.name)} <span>·</span></h3><div class="location-sub">${esc(l.subtitle||'V8 SMASH BURGER')}</div><div class="location-address">📍 ${esc(l.address||l.city||'')}</div><div class="location-meta"><div><small>ESTADO</small><b>${esc(l.status||'')}</b></div><div><small>CIUDAD</small><b>${esc(l.city||'')}</b></div><div><small>FORMATO</small><b>${esc(l.format||'Smash Burger')}</b></div></div><div class="location-coming"><strong>${esc(l.opening||'')}</strong></div></div><div style="display:flex;align-items:center;gap:10px;color:#555;font-size:.5rem;letter-spacing:.16em;font-weight:900">V8 SMASH BURGER <span style="color:var(--red)">●</span> ${esc(l.city||'')}</div></div></article>`}).join('')}</div></section></main>
+      ${nav('locations')}</div>`;return;
+  }
+  if(view==='suggestions'){
+    const loc=locations[0];
+    root.innerHTML=`<div class="v5-shell"><header class="v5-top"><button class="v5-brand" onclick="v5Home()"><span class="v5-v8">V8</span><span class="v5-brandtext"><b>SMASH</b><small>BURGER</small></span></button><div class="v5-live"><i></i> SUGERENCIAS</div><button class="v5-gear" onclick="openLogin()">⚙</button></header><main class="v5-scroll"><section class="suggestions-view"><div class="suggestions-head"><div class="suggestions-section-top"><div><span class="suggestions-kicker">02 / V8 · SECCIÓN ESPECIAL</span><h2>PARA<br><em>PROBAR.</em></h2></div><button class="v5-back v5-close" onclick="v5Home()" aria-label="Volver a selecciones">×</button></div><p>Hamburguesas, entrantes, menús y otras cosas que merece la pena probar.</p></div><div class="suggestion-group"><div class="suggestion-group-head"><h3>🔥 HAMBURGUESAS V8</h3><span>RECOMENDADAS POR V8</span></div><div class="suggestions-grid">${suggestionsCards(v8Suggestions)}</div></div><div class="suggestion-group"><div class="suggestion-group-head"><h3>📍 SUGERENCIAS DEL LOCAL</h3><span>${esc(loc?.city||'LOCAL')}</span></div><div class="suggestions-grid">${suggestionsCards(localSuggestions)}</div></div></section></main>${nav('suggestions')}</div>`;return;
   }
 
   if(active===null){
@@ -415,7 +412,7 @@ function render(){
             </div>
           </section>
         </main>
-        <nav class="v5-bottom"><button class="active" onclick="v5Home()"><span>⌂</span><small>INICIO</small></button><button onclick="v5Locations()"><span>⌖</span><small>LOCALES</small></button><div>V8</div><button onclick="openLogin()"><span>⚙</span><small>ADMIN</small></button></nav>
+        ${nav('home')}
       </div>`;
     return;
   }
@@ -450,7 +447,7 @@ function render(){
           </div>
         </section>
       </main>
-      <nav class="v5-bottom"><button onclick="v5Home()"><span>×</span><small>CERRAR</small></button><button onclick="v5Locations()"><span>⌖</span><small>LOCALES</small></button><div>V8</div><button onclick="openLogin()"><span>⚙</span><small>ADMIN</small></button></nav>
+      ${nav('home')}
     </div>`;
 }
 
@@ -463,11 +460,8 @@ function v5GoCategory(i){
   document.querySelector('.v5-scroll')?.scrollTo({top:0,behavior:'instant'});
 }
 function v5Home(){
-  view='home';
-  active=null;
-  render();
-  window.scrollTo(0,0);
-  document.querySelector('.v5-scroll')?.scrollTo({top:0,behavior:'instant'});
+  view='home'; active=null; render();
+  requestAnimationFrame(()=>{const el=document.getElementById('v5Categories');el?.scrollIntoView({behavior:'instant',block:'start'});});
 }
 function v5Locations(){
   view='locations';
@@ -498,14 +492,23 @@ function login(){if(document.getElementById('pass').value==='v8admin'){closeLogi
 function openAdmin(){document.getElementById('admin').classList.add('show');renderAdmin()}
 function closeAdmin(){document.getElementById('admin').classList.remove('show');render()}
 function renderAdmin(){
- document.getElementById('atabs').innerHTML=data.map((s,i)=>`<button onclick="adminSec=${i};renderAdmin()" style="${i===adminSec?'border-color:#ff1738;color:#fff':''}">${s.icon} ${esc(s.name)}</button>`).join('');
- const s=data[adminSec];document.getElementById('adminContent').innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><button class="btn primary" onclick="addItem()">＋ PRODUCTO</button><button class="btn" onclick="renameSection()">✎ EDITAR SECCIÓN</button><button class="btn" onclick="deleteSection()">🗑 ELIMINAR SECCIÓN</button></div><div class="admin-grid">${s.items.map((x,i)=>`<div class="admin-card"><img src="${x.img||''}" onerror="this.style.display='none'"><input value="${esc(x.name)}" onchange="edit(${i},'name',this.value)" placeholder="Nombre del producto">
-<textarea class="admin-desc" oninput="editDesc(${i},this.value)" placeholder="Descripción del producto">${esc(x.desc || '')}</textarea>
-<input value="${esc(x.price)}" onchange="edit(${i},'price',this.value)" placeholder="Precio">
-<div class="admin-hint"><span>Descripción visible en la carta</span><strong id="count-${i}">${String(x.desc||'').length}/180</strong></div>
-<input type="file" accept="image/*" onchange="photo(${i},this.files[0])">
-<button class="danger" onclick="delItem(${i})">ELIMINAR</button></div>`).join('')}</div>`;
+ const tabs=[...data.map((s,i)=>({key:'p'+i,label:s.icon+' '+s.name})),{key:'locations',label:'📍 LOCALES'},{key:'v8sug',label:'🔥 SUGERENCIAS V8'},{key:'localsug',label:'📍 SUGERENCIAS LOCALES'}];
+ document.getElementById('atabs').innerHTML=tabs.map(t=>`<button onclick="adminTab='${t.key}';renderAdmin()" style="${adminTab===t.key?'border-color:#ff1738;color:#fff':''}">${t.label}</button>`).join('');
+ if(adminTab==='locations'){renderAdminLocations();return}
+ if(adminTab==='v8sug'){renderAdminSuggestions(true);return}
+ if(adminTab==='localsug'){renderAdminSuggestions(false);return}
+ adminSec=Number(adminTab.slice(1));const s=data[adminSec];document.getElementById('adminContent').innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><button class="btn primary" onclick="addItem()">＋ PRODUCTO</button><button class="btn" onclick="renameSection()">✎ EDITAR SECCIÓN</button><button class="btn" onclick="deleteSection()">🗑 ELIMINAR SECCIÓN</button></div><div class="admin-grid">${s.items.map((x,i)=>`<div class="admin-card"><img src="${x.img||''}" onerror="this.style.display='none'"><input value="${esc(x.name)}" onchange="edit(${i},'name',this.value)" placeholder="Nombre del producto"><textarea class="admin-desc" oninput="editDesc(${i},this.value)" placeholder="Descripción del producto">${esc(x.desc || '')}</textarea><input value="${esc(x.price)}" onchange="edit(${i},'price',this.value)" placeholder="Precio"><div class="admin-hint"><span>Descripción visible en la carta</span><strong id="count-${i}">${String(x.desc||'').length}/180</strong></div><input type="file" accept="image/*" onchange="photo(${i},this.files[0])"><button class="danger" onclick="delItem(${i})">ELIMINAR</button></div>`).join('')}</div>`;
 }
+function renderAdminLocations(){document.getElementById('adminContent').innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn primary" onclick="addLocation()">＋ LOCAL</button></div><div class="admin-grid">${locations.map((l,i)=>`<div class="admin-card"><img src="${l.img||''}" onerror="this.style.display='none'"><input value="${esc(l.name)}" onchange="editLocation(${i},'name',this.value)" placeholder="Nombre"><input value="${esc(l.city)}" onchange="editLocation(${i},'city',this.value)" placeholder="Ciudad"><input value="${esc(l.status)}" onchange="editLocation(${i},'status',this.value)" placeholder="Estado"><input value="${esc(l.subtitle)}" onchange="editLocation(${i},'subtitle',this.value)" placeholder="Subtítulo"><input value="${esc(l.format)}" onchange="editLocation(${i},'format',this.value)" placeholder="Formato"><input value="${esc(l.address)}" onchange="editLocation(${i},'address',this.value)" placeholder="Dirección"><input value="${esc(l.mapQuery)}" onchange="editLocation(${i},'mapQuery',this.value)" placeholder="Ubicación para mapa"><textarea class="admin-desc" oninput="editLocation(${i},'opening',this.value)" placeholder="Texto de apertura">${esc(l.opening||'')}</textarea><input type="file" accept="image/*" onchange="photoLocation(${i},this.files[0])"><button class="danger" onclick="delLocation(${i})">ELIMINAR LOCAL</button></div>`).join('')}</div>`}
+function renderAdminSuggestions(isV8){const arr=isV8?v8Suggestions:localSuggestions;document.getElementById('adminContent').innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn primary" onclick="addSuggestion(${isV8})">＋ SUGERENCIA</button></div><div class="admin-grid">${arr.map((x,i)=>`<div class="admin-card"><img src="${x.img||''}" onerror="this.style.display='none'"><input value="${esc(x.name)}" onchange="editSuggestion(${isV8},${i},'name',this.value)" placeholder="Nombre"><textarea class="admin-desc" oninput="editSuggestion(${isV8},${i},'desc',this.value)" placeholder="Descripción">${esc(x.desc||'')}</textarea><input value="${esc(x.price||'')}" onchange="editSuggestion(${isV8},${i},'price',this.value)" placeholder="Precio"><input value="${esc(x.tag||'')}" onchange="editSuggestion(${isV8},${i},'tag',this.value)" placeholder="Etiqueta"><input type="file" accept="image/*" onchange="photoSuggestion(${isV8},${i},this.files[0])"><button class="danger" onclick="delSuggestion(${isV8},${i})">ELIMINAR</button></div>`).join('')}</div>`}
+function editLocation(i,k,v){locations[i][k]=v;save();renderAdmin();render()}
+function addLocation(){locations.push({id:'local'+Date.now(),name:'NUEVO LOCAL',city:'Barcelona',status:'ABIERTO PRÓXIMAMENTE',subtitle:'V8 SMASH BURGER',format:'Smash Burger',address:'',opening:'Añade aquí la información del local.',img:'',mapQuery:'Barcelona, Spain'});save();adminTab='locations';renderAdmin();render()}
+function delLocation(i){if(confirm('¿Eliminar local?')){locations.splice(i,1);save();renderAdmin();render()}}
+function editSuggestion(isV8,i,k,v){const arr=isV8?v8Suggestions:localSuggestions;arr[i][k]=v;save();renderAdmin();render()}
+function addSuggestion(isV8){const arr=isV8?v8Suggestions:localSuggestions;arr.push({name:'NUEVA SUGERENCIA',desc:'Escribe la recomendación.',price:'0,00 €',tag:isV8?'V8':'DEL LOCAL',img:''});save();adminTab=isV8?'v8sug':'localsug';renderAdmin();render()}
+function delSuggestion(isV8,i){if(confirm('¿Eliminar sugerencia?')){const arr=isV8?v8Suggestions:localSuggestions;arr.splice(i,1);save();renderAdmin();render()}}
+function photoLocation(i,file){if(!file)return;let r=new FileReader();r.onload=e=>compress(e.target.result).then(src=>{locations[i].img=src;save();renderAdmin();render()});r.readAsDataURL(file)}
+function photoSuggestion(isV8,i,file){if(!file)return;let r=new FileReader();r.onload=e=>compress(e.target.result).then(src=>{(isV8?v8Suggestions:localSuggestions)[i].img=src;save();renderAdmin();render()});r.readAsDataURL(file)}
 
 function editDesc(i,v){
   if(!data[adminSec] || !data[adminSec].items[i]) return;
