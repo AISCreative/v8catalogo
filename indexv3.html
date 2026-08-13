@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070707">
+<title>V8 Smash Burger · V5 Digital Experience</title>
+<style>
+:root{--bg:#070708;--surface:#101012;--line:rgba(255,255,255,.09);--muted:#77777d;--white:#f7f7f5;--red:#ff1738;--pink:#ff008c;--cyan:#00bfff;--orange:#ff6b22}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--white);font-family:Inter,Segoe UI,Roboto,system-ui,sans-serif}
+button{font:inherit;color:inherit}
+#v5App{width:100%;height:100dvh}
+.v5-shell{height:100%;display:flex;flex-direction:column;background:radial-gradient(circle at 80% 0,rgba(255,0,140,.08),transparent 27%),radial-gradient(circle at 0 100%,rgba(0,191,255,.06),transparent 27%),var(--bg)}
+.v5-top{height:72px;flex:none;display:flex;align-items:center;padding:0 28px;border-bottom:1px solid var(--line);background:rgba(7,7,8,.78);backdrop-filter:blur(25px);z-index:30}
+.v5-brand{border:0;background:none;display:flex;align-items:center;gap:10px;cursor:pointer}.v5-v8{font:italic 900 2.35rem/1 Impact,Arial Black,sans-serif;color:var(--red);letter-spacing:-.1em}.v5-brandtext{display:flex;flex-direction:column;text-align:left;line-height:.9}.v5-brandtext b{font-size:.92rem;letter-spacing:.18em}.v5-brandtext small{font-size:.46rem;color:var(--cyan);letter-spacing:.32em;margin-top:5px}
+.v5-live{margin:auto;font-size:.55rem;letter-spacing:.3em;color:#666;font-weight:900}.v5-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);margin-right:8px}
+.v5-gear{width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:#101012;color:#777;cursor:pointer}
+.v5-scroll{flex:1;overflow-y:auto;scrollbar-width:none;scroll-behavior:smooth}.v5-scroll::-webkit-scrollbar{display:none}
+.v5-hero{height:calc(100dvh - 142px);min-height:560px;position:relative;display:flex;align-items:center;padding:7vw 9vw;overflow:hidden}
+.v5-grid{position:absolute;inset:0;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(90deg,#000,transparent 80%)}
+.v5-noise{position:absolute;inset:0;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.v5-orb{position:absolute;border-radius:50%;filter:blur(8px);animation:v5float 8s ease-in-out infinite alternate}.orb1{width:55vw;height:55vw;right:-20vw;top:-12vw;background:radial-gradient(circle,rgba(255,23,56,.2),rgba(255,0,140,.05) 38%,transparent 70%)}.orb2{width:30vw;height:30vw;left:-18vw;bottom:-20vw;background:radial-gradient(circle,rgba(0,191,255,.13),transparent 68%)}@keyframes v5float{to{transform:translate(-2vw,2vw) scale(1.08)}}
+.v5-hero-copy{position:relative;z-index:2}.v5-kicker,.v5-heading span,.v5-menuhead span{font-size:.58rem;letter-spacing:.3em;color:var(--cyan);font-weight:900}
+.v5-hero h1{font:900 clamp(5rem,12vw,11rem)/.78 Impact,Arial Black,sans-serif;letter-spacing:-.055em;margin:22px 0 28px}.v5-hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.7)}.v5-hero p{color:#999;max-width:430px;margin-bottom:30px}
+.v5-cta{height:58px;padding:0 9px 0 24px;display:flex;align-items:center;gap:24px;border:1px solid rgba(255,23,56,.65);border-radius:16px;background:linear-gradient(100deg,rgba(255,23,56,.2),rgba(255,0,140,.06));font-weight:900;letter-spacing:.08em;cursor:pointer}.v5-cta span{width:40px;height:40px;border-radius:11px;background:var(--red);display:grid;place-items:center;font-size:1.2rem}
+.v5-giant{position:absolute;right:8vw;bottom:7vw;font:italic 900 13rem/1 Impact,Arial Black,sans-serif;color:rgba(255,255,255,.035)}.v5-scrollhint{position:absolute;right:9vw;bottom:35px;color:#555;font-size:.48rem;letter-spacing:.2em}.v5-scrollhint span{color:var(--red);margin-left:8px}
+.v5-explore{padding:70px 7vw 105px;background:#09090a}.v5-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:30px}.v5-heading h2{font-size:clamp(2.4rem,5vw,4.6rem);line-height:.84;letter-spacing:-.06em;margin-top:10px}.v5-heading h2 strong{color:var(--red)}.v5-heading p{text-align:right;color:#666;font-size:.68rem;line-height:1.6}
+.v5-catgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.v5-cat{height:285px;position:relative;overflow:hidden;border:0;border-radius:24px;background:#111;cursor:pointer;text-align:left}.v5-cat:nth-child(1),.v5-cat:nth-child(4){grid-column:span 5}.v5-cat:nth-child(2),.v5-cat:nth-child(3){grid-column:span 7}
+.v5-cat::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--red)}.v5-cat.c1::after{background:var(--pink)}.v5-cat.c2::after{background:var(--cyan)}.v5-cat.c3::after{background:var(--orange)}
+.v5-catimg{position:absolute;inset:0;background:#151518 center/cover no-repeat;transition:transform .65s}.v5-cat:hover .v5-catimg{transform:scale(1.07)}.v5-catshade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 15%,rgba(0,0,0,.9))}
+.v5-catnum{position:absolute;right:18px;top:18px;color:#aaa;font-size:.55rem;letter-spacing:.2em}.v5-catinfo{position:absolute;left:22px;bottom:20px;z-index:2}.v5-catinfo>span{font-size:1.2rem}.v5-catinfo h3{font:900 1.55rem/1 Impact,Arial Black,sans-serif;margin:6px 0}.v5-catinfo small{font-size:.55rem;color:#bbb;letter-spacing:.1em}
+.v5-menu{padding:55px 7vw 120px;background:#070708}.v5-menuhead{display:flex;align-items:end;gap:24px;margin-bottom:20px}.v5-menuhead>div{flex:1}.v5-menuhead h2{font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.05em;margin-top:8px}.v5-menuhead>strong{font-size:2.2rem;line-height:.8}.v5-menuhead>strong small{display:block;font-size:.43rem;color:#555;letter-spacing:.25em;margin-top:8px}.v5-back{border:1px solid var(--line);background:none;border-radius:12px;padding:11px 14px;color:#999;font-size:.6rem;font-weight:900;cursor:pointer}
+.v5-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 18px}.v5-tabs::-webkit-scrollbar{display:none}.v5-tabs button{white-space:nowrap;border:1px solid var(--line);background:#101012;border-radius:12px;padding:10px 14px;color:#777;font-size:.58rem;font-weight:900;cursor:pointer}.v5-tabs button span{margin-right:6px}.v5-tabs button.active{color:#fff;border-color:rgba(255,23,56,.55);background:rgba(255,23,56,.09)}
+.v5-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.v5-product{background:#101012;border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;transition:.35s}.v5-product:hover{transform:translateY(-6px);border-color:rgba(255,23,56,.48);box-shadow:0 25px 60px rgba(0,0,0,.45)}
+.v5-photo{height:270px;position:relative;overflow:hidden;background:#151518}.v5-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:.65s}.v5-product:hover .v5-photo img{transform:scale(1.06)}.v5-placeholder{height:100%;display:grid;place-items:center;font:italic 900 5rem Impact;color:#242429}.v5-photo label{position:absolute;left:12px;bottom:12px;background:var(--red);padding:6px 8px;border-radius:7px;font-size:.48rem;font-weight:900}.v5-index{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.52);padding:6px 8px;border-radius:8px;font-size:.5rem}.v5-photo button{position:absolute;right:12px;top:12px;width:35px;height:35px;border:1px solid rgba(255,255,255,.12);border-radius:9px;background:rgba(0,0,0,.52);cursor:pointer}
+.v5-productbody{padding:16px;min-height:104px;display:flex;justify-content:space-between;gap:12px}.v5-productbody h3{font-size:1rem;font-weight:900;margin-bottom:6px}.v5-productbody p{font-size:.63rem;color:#777;line-height:1.45;max-width:230px}.v5-productbody>b{font-size:.86rem;white-space:nowrap}
+.v5-bottom{height:70px;flex:none;display:flex;justify-content:center;align-items:center;gap:18px;background:rgba(8,8,9,.9);backdrop-filter:blur(24px);border-top:1px solid var(--line);z-index:30}.v5-bottom button{min-width:78px;border:0;background:none;color:#555;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}.v5-bottom button span{font-size:1.1rem}.v5-bottom button small{font-size:.42rem;letter-spacing:.15em;font-weight:900}.v5-bottom button.active{color:#fff}.v5-bottom button.active span{color:var(--red)}.v5-bottom>div{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--red),var(--pink));display:grid;place-items:center;font:italic 900 1.15rem Impact;box-shadow:0 10px 35px rgba(255,23,56,.25)}
+/* Modal */
+.modal{display:none;position:fixed;inset:0;background:rgba(3,3,4,.92);backdrop-filter:blur(25px);z-index:1000;align-items:center;justify-content:center}.modal.show{display:flex}.modalbox{width:min(900px,92vw);max-height:88vh;display:grid;grid-template-columns:1.2fr .8fr;background:#101012;border:1px solid rgba(255,255,255,.12);border-radius:26px;overflow:hidden;box-shadow:0 35px 100px rgba(0,0,0,.8)}.modalimg{min-height:430px;background:#151518}.modalimg img{width:100%;height:100%;object-fit:cover}.modalinfo{padding:42px;display:flex;flex-direction:column;justify-content:center}.modalinfo>span{font-size:.55rem;letter-spacing:.25em;color:var(--cyan);font-weight:900}.modalinfo h2{font-size:2.4rem;margin:14px 0}.modalinfo p{color:#888;line-height:1.6}.modalprice{display:inline-block;margin-top:25px;background:var(--red);padding:12px 18px;border-radius:10px;font-weight:900;width:max-content}.close{position:fixed;right:25px;top:25px;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#101012;font-size:1.8rem;cursor:pointer;z-index:1001}
+/* Admin */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);backdrop-filter:blur(20px);z-index:2000;padding:25px;overflow:auto}.overlay.show{display:block}.login{width:min(430px,94vw);margin:12vh auto;background:#101012;border:1px solid rgba(255,23,56,.45);border-radius:24px;padding:35px;text-align:center}.loginmark{font:italic 900 4rem Impact;color:var(--red)}.login h2{font-size:2rem;margin:4px 0}.login>p{color:#666;font-size:.75rem;margin-bottom:25px}.login input{width:100%;padding:16px;border-radius:12px;background:#070708;border:1px solid var(--line);color:white;margin-bottom:12px;text-align:center}.login .btn{padding:15px;border-radius:12px;border:1px solid var(--line);background:#151518;cursor:pointer}.login .primary{background:linear-gradient(135deg,var(--red),var(--pink));border:0;width:100%}.loginerr{display:none!important;color:var(--red)!important;margin:12px 0 0!important}.adminhead{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px;background:#101012;border:1px solid var(--line);border-radius:18px;margin-bottom:15px}.adminhead h2{font-size:1.4rem}.adminhead h2 span{color:var(--red)}.admin-actions{display:flex;gap:8px}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.admin-tabs button{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#101012;color:#999;cursor:pointer}.admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.admin-card{background:#101012;border:1px solid var(--line);border-radius:18px;padding:12px}.admin-card img{width:100%;height:160px;object-fit:cover;border-radius:12px;background:#151518}.admin-card input{width:100%;padding:10px;margin-top:8px;background:#070708;border:1px solid var(--line);border-radius:9px;color:white}.admin-card button{padding:10px;border:0;border-radius:9px;margin-top:8px;cursor:pointer}.admin-card .danger{background:var(--red);width:100%}
+@media(max-width:900px){.v5-hero{padding:9vw 7vw}.v5-giant{display:none}.v5-catgrid{grid-template-columns:1fr 1fr}.v5-cat,.v5-cat:nth-child(n){grid-column:span 1;height:220px}.v5-products{grid-template-columns:repeat(2,minmax(0,1fr))}.v5-photo{height:230px}}
+@media(max-width:560px){.v5-live{display:none}.v5-top{padding:0 15px}.v5-explore,.v5-menu{padding-left:16px;padding-right:16px}.v5-heading p{display:none}.v5-catgrid{grid-template-columns:1fr}.v5-cat,.v5-cat:nth-child(n){grid-column:span 1;height:230px}.v5-products{grid-template-columns:1fr}.v5-photo{height:300px}.v5-bottom{gap:2px}.v5-bottom button{min-width:62px}.modalbox{grid-template-columns:1fr}.modalimg{height:48vh;min-height:0}.modalinfo{padding:25px}}
+</style></head>
+<body>
+  <div id="v5App"></div>
+  <div class="modal" id="modal" onclick="closeModal()">
+    <button class="close">×</button>
+    <div class="modalbox" onclick="event.stopPropagation()">
+      <div class="modalimg"><img id="mi"></div>
+      <div class="modalinfo"><span>V8 SMASH BURGER</span><h2 id="mn"></h2><p id="md"></p><div class="modalprice" id="mp"></div></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="login">
+    <div class="login">
+      <div class="loginmark">V8</div><h2>ADMIN</h2>
+      <p>Panel de gestión del catálogo</p>
+      <input id="pass" type="password" placeholder="Contraseña" onkeydown="if(event.key==='Enter')login()">
+      <button class="btn primary" onclick="login()">ENTRAR</button>
+      <button class="btn" style="width:100%;margin-top:8px" onclick="closeLogin()">CERRAR</button>
+      <p id="err" class="loginerr">Contraseña incorrecta</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="admin">
+    <div class="adminhead"><h2>EDITAR <span>V8</span> · CATÁLOGO</h2><div class="admin-actions"><button class="btn primary" onclick="addSection()">＋ SECCIÓN</button><button class="btn" onclick="closeAdmin()">CERRAR</button></div></div>
+    <div class="admin-tabs" id="atabs"></div><div id="adminContent"></div>
+  </div>
+
+<script>
+const KEY='v8_catalogo_v3';
+const MASTER=[
+{id:'burgers',name:'BURGERS',icon:'🍔',items:[
+{name:'CHEESEBURGER',desc:'Queso cheddar americano, pepinillos, cebolla fresca, ketchup y mostaza.',price:'10,50 €'},
+{name:'DESMECHÁ BRUTAL',desc:'Queso cheddar americano, pulled pork BBQ, mayonesa de ajo, cebolla caramelizada y reducción de bourbon.',price:'13,50 €'},
+{name:'RUTA 66 V8 SPECIAL',desc:'Queso gouda, bacon jam, cebolla frita crujiente y salsa Emmy.',price:'13,50 €'},
+{name:'G.O.A.T.',desc:'Queso gouda, rulo de cabra, cebolla caramelizada y mermelada de mango habanero.',price:'13,50 €'},
+{name:'SANTO GRIAL',desc:'Queso cheddar americano, lechuga, cebolla fresca, pepinillos y salsa mil islas.',price:'12,50 €',best:true},
+{name:'V8 SMASH',desc:'Queso gouda, bacon crujiente y salsa V8.',price:'12,50 €'}]},
+{id:'entrantes',name:'ENTRANTES',icon:'🍟',items:[
+{name:'PATATAS V8',desc:'Patatas fritas crujientes para acompañar tu smash.',price:'4,50 €'},
+{name:'FINGERS CRUJIENTES',desc:'Tiras de pollo marinado con crujiente rebozado casero.',price:'7,00 €'},
+{name:'EXPLOSIÓN DE QUESO',desc:'Dados crujientes rellenos de queso Brie fundido.',price:'7,00 €'},
+{name:'ALITAS',desc:'Deliciosas alitas de pollo encurtidas.',price:'8,00 €'}]},
+{id:'postres',name:'POSTRES',icon:'🍰',items:[
+{name:'CHEESECAKE',desc:'Tarta de queso para cerrar el pecado.',price:'4,00 €'},
+{name:'BROWNIE',desc:'Brownie intenso y fundente.',price:'4,50 €'}]},
+{id:'bebidas',name:'BEBIDAS',icon:'🥤',items:[
+{name:'REFRESCOS',desc:'Coca-Cola, Fanta, Nestea y más.',price:'2,50 €'},
+{name:'AGUA',desc:'Agua mineral.',price:'1,80 €'},
+{name:'CERVEZA',desc:'Selección disponible en local.',price:'3,00 €'}]},
+{id:'menus',name:'MENÚS',icon:'🔥',items:[
+{name:'MENÚ V8',desc:'Tu smash + patatas + bebida.',price:'14,50 €'},
+{name:'MENÚ DOBLE V8',desc:'Doble smash + patatas + bebida.',price:'18,00 €'}]}
+];
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||MASTER;
+let active=0,adminSec=0;
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+function esc(s){return String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+
+function render(){
+  const root=document.getElementById('v5App');
+  if(!root)return;
+
+  const s=data[active]||data[0];
+  root.innerHTML=`
+    <div class="v5-shell">
+      <header class="v5-top">
+        <button class="v5-brand" onclick="v5Home()">
+          <span class="v5-v8">V8</span>
+          <span class="v5-brandtext"><b>SMASH</b><small>BURGER</small></span>
+        </button>
+        <div class="v5-live"><i></i> CARTA DIGITAL</div>
+        <button class="v5-gear" onclick="openLogin()">⚙</button>
+      </header>
+
+      <main class="v5-scroll">
+        <section class="v5-hero" id="v5Hero">
+          <div class="v5-noise"></div>
+          <div class="v5-grid"></div>
+          <div class="v5-orb orb1"></div>
+          <div class="v5-orb orb2"></div>
+          <div class="v5-hero-copy">
+            <span class="v5-kicker">BORN IN IGUALADA · SMASHED FRESH</span>
+            <h1>MENOS<br><em>ES MÁS.</em></h1>
+            <p>Carne smash, queso fundido y pan tostado. Todo al momento.</p>
+            <button class="v5-cta" onclick="v5GoCategory(0)">ABRIR CARTA <span>↗</span></button>
+          </div>
+          <div class="v5-giant">V8</div>
+          <div class="v5-scrollhint">DESLIZA PARA EXPLORAR <span>↓</span></div>
+        </section>
+
+        <section class="v5-explore" id="v5Categories">
+          <div class="v5-heading">
+            <div><span>01 / CATEGORÍAS</span><h2>ELIGE TU<br><strong>PARADA.</strong></h2></div>
+            <p>${data.length} secciones<br>para montar tu ruta.</p>
+          </div>
+          <div class="v5-catgrid">
+            ${data.map((x,i)=>{
+              const first=x.items&&x.items[0];
+              const img=first&&first.img;
+              return `
+              <button class="v5-cat c${i%4}" onclick="v5GoCategory(${i})">
+                <div class="v5-catimg" ${img?`style="background-image:url('${img}')"`:''}></div>
+                <div class="v5-catshade"></div>
+                <span class="v5-catnum">${String(i+1).padStart(2,'0')}</span>
+                <div class="v5-catinfo">
+                  <span>${x.icon||'◆'}</span>
+                  <h3>${esc(x.name)}</h3>
+                  <small>${(x.items||[]).length} PRODUCTOS <b>↗</b></small>
+                </div>
+              </button>`;
+            }).join('')}
+          </div>
+        </section>
+
+        <section class="v5-menu" id="v5Menu">
+          <div class="v5-menuhead">
+            <button class="v5-back" onclick="v5Home()">← INICIO</button>
+            <div><span>02 / CARTA</span><h2>${s.icon||''} ${esc(s.name)}</h2></div>
+            <strong>${(s.items||[]).length}<small>ITEMS</small></strong>
+          </div>
+
+          <div class="v5-tabs">
+            ${data.map((x,i)=>`<button class="${i===active?'active':''}" onclick="v5GoCategory(${i})"><span>${x.icon}</span>${esc(x.name)}</button>`).join('')}
+          </div>
+
+          <div class="v5-products">
+            ${(s.items||[]).map((x,i)=>`
+              <article class="v5-product" onclick="openProduct(${i})">
+                <div class="v5-photo">
+                  ${x.img?`<img src="${x.img}" alt="">`:`<div class="v5-placeholder">${s.icon||'V8'}</div>`}
+                  ${x.best?'<label>★ BEST SELLER</label>':''}
+                  <span class="v5-index">${String(i+1).padStart(2,'0')}</span>
+                  <button onclick="event.stopPropagation();openProduct(${i})">↗</button>
+                </div>
+                <div class="v5-productbody">
+                  <div><h3>${esc(x.name)}</h3><p>${esc(x.desc||'')}</p></div>
+                  <b>${esc(x.price||'')}</b>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      </main>
+
+      <nav class="v5-bottom">
+        <button onclick="v5Home()"><span>⌂</span><small>INICIO</small></button>
+        <button class="active" onclick="v5GoCategory(${active})"><span>☰</span><small>CARTA</small></button>
+        <div>V8</div>
+        <button onclick="document.getElementById('v5Categories').scrollIntoView({behavior:'smooth'})"><span>◈</span><small>CATEGORÍAS</small></button>
+        <button onclick="openLogin()"><span>⚙</span><small>ADMIN</small></button>
+      </nav>
+    </div>`;
+}
+
+function v5GoCategory(i){
+  active=i;
+  render();
+  requestAnimationFrame(()=>document.getElementById('v5Menu')?.scrollIntoView({behavior:'smooth',block:'start'}));
+}
+function v5Home(){
+  render();
+  requestAnimationFrame(()=>document.getElementById('v5Hero')?.scrollIntoView({behavior:'smooth',block:'start'}));
+}
+function openProduct(i){let x=data[active].items[i];document.getElementById('mi').src=x.img||'';document.getElementById('mn').textContent=x.name;document.getElementById('md').textContent=x.desc;document.getElementById('mp').textContent=x.price;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function openLogin(){document.getElementById('login').classList.add('show');document.getElementById('pass').focus()}
+function closeLogin(){document.getElementById('login').classList.remove('show')}
+function login(){if(document.getElementById('pass').value==='v8admin'){closeLogin();openAdmin()}else document.getElementById('err').style.display='block'}
+function openAdmin(){document.getElementById('admin').classList.add('show');renderAdmin()}
+function closeAdmin(){document.getElementById('admin').classList.remove('show');render()}
+function renderAdmin(){
+ document.getElementById('atabs').innerHTML=data.map((s,i)=>`<button onclick="adminSec=${i};renderAdmin()" style="${i===adminSec?'border-color:#ff1738;color:#fff':''}">${s.icon} ${esc(s.name)}</button>`).join('');
+ const s=data[adminSec];document.getElementById('adminContent').innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><button class="btn primary" onclick="addItem()">＋ PRODUCTO</button><button class="btn" onclick="renameSection()">✎ EDITAR SECCIÓN</button><button class="btn" onclick="deleteSection()">🗑 ELIMINAR SECCIÓN</button></div><div class="admin-grid">${s.items.map((x,i)=>`<div class="admin-card"><img src="${x.img||''}" onerror="this.style.display='none'"><input value="${esc(x.name)}" onchange="edit(${i},'name',this.value)" placeholder="Nombre"><input value="${esc(x.desc)}" onchange="edit(${i},'desc',this.value)" placeholder="Descripción"><input value="${esc(x.price)}" onchange="edit(${i},'price',this.value)" placeholder="Precio"><input type="file" accept="image/*" onchange="photo(${i},this.files[0])"><button class="danger" onclick="delItem(${i})">ELIMINAR</button></div>`).join('')}</div>`;
+}
+function edit(i,k,v){data[adminSec].items[i][k]=v;save();render()}
+function photo(i,file){if(!file)return;let r=new FileReader();r.onload=e=>{compress(e.target.result).then(src=>{data[adminSec].items[i].img=src;save();renderAdmin();render()})};r.readAsDataURL(file)}
+function compress(src){return new Promise(res=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),w=im.width,h=im.height;if(w>900){h*=900/w;w=900}c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',.78))};im.src=src})}
+function addItem(){data[adminSec].items.push({name:'NUEVA BURGER',desc:'Descripción del producto',price:'0,00 €'});save();renderAdmin();render()}
+function delItem(i){if(confirm('¿Eliminar producto?')){data[adminSec].items.splice(i,1);save();renderAdmin();render()}}
+function addSection(){let n=prompt('Nombre de la sección');if(!n)return;let icon=prompt('Icono','🍔')||'📦';data.push({id:'s'+Date.now(),name:n.toUpperCase(),icon,items:[]});save();adminSec=data.length-1;renderAdmin();render()}
+function renameSection(){let n=prompt('Nuevo nombre',data[adminSec].name);if(n){data[adminSec].name=n.toUpperCase();save();renderAdmin();render()}}
+function deleteSection(){if(data.length<2)return alert('Debe quedar al menos una sección');if(confirm('¿Eliminar sección?')){data.splice(adminSec,1);adminSec=0;save();renderAdmin();render()}}
+render();
+</script>
+</body>
+</html>
