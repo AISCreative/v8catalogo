@@ -42,6 +42,165 @@ button{font:inherit;color:inherit}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);backdrop-filter:blur(20px);z-index:2000;padding:25px;overflow:auto}.overlay.show{display:block}.login{width:min(430px,94vw);margin:12vh auto;background:#101012;border:1px solid rgba(255,23,56,.45);border-radius:24px;padding:35px;text-align:center}.loginmark{font:italic 900 4rem Impact;color:var(--red)}.login h2{font-size:2rem;margin:4px 0}.login>p{color:#666;font-size:.75rem;margin-bottom:25px}.login input{width:100%;padding:16px;border-radius:12px;background:#070708;border:1px solid var(--line);color:white;margin-bottom:12px;text-align:center}.login .btn{padding:15px;border-radius:12px;border:1px solid var(--line);background:#151518;cursor:pointer}.login .primary{background:linear-gradient(135deg,var(--red),var(--pink));border:0;width:100%}.loginerr{display:none!important;color:var(--red)!important;margin:12px 0 0!important}.adminhead{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px;background:#101012;border:1px solid var(--line);border-radius:18px;margin-bottom:15px}.adminhead h2{font-size:1.4rem}.adminhead h2 span{color:var(--red)}.admin-actions{display:flex;gap:8px}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.admin-tabs button{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#101012;color:#999;cursor:pointer}.admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.admin-card{background:#101012;border:1px solid var(--line);border-radius:18px;padding:12px}.admin-card img{width:100%;height:160px;object-fit:cover;border-radius:12px;background:#151518}.admin-card input{width:100%;padding:10px;margin-top:8px;background:#070708;border:1px solid var(--line);border-radius:9px;color:white}.admin-card button{padding:10px;border:0;border-radius:9px;margin-top:8px;cursor:pointer}.admin-card .danger{background:var(--red);width:100%}
 @media(max-width:900px){.v5-hero{padding:9vw 7vw}.v5-giant{display:none}.v5-catgrid{grid-template-columns:1fr 1fr}.v5-cat,.v5-cat:nth-child(n){grid-column:span 1;height:220px}.v5-products{grid-template-columns:repeat(2,minmax(0,1fr))}.v5-photo{height:230px}}
 @media(max-width:560px){.v5-live{display:none}.v5-top{padding:0 15px}.v5-explore,.v5-menu{padding-left:16px;padding-right:16px}.v5-heading p{display:none}.v5-catgrid{grid-template-columns:1fr}.v5-cat,.v5-cat:nth-child(n){grid-column:span 1;height:230px}.v5-products{grid-template-columns:1fr}.v5-photo{height:300px}.v5-bottom{gap:2px}.v5-bottom button{min-width:62px}.modalbox{grid-template-columns:1fr}.modalimg{height:48vh;min-height:0}.modalinfo{padding:25px}}
+
+/* ===== V5.1 · NAVEGACIÓN SIMPLE DE SECCIONES ===== */
+.pestanas-wrapper {
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  overflow:visible !important;
+  padding:14px 18px !important;
+  border-bottom:1px solid rgba(255,255,255,.08) !important;
+}
+.pestanas {
+  width:100%;
+  display:flex !important;
+  justify-content:center;
+  gap:10px !important;
+}
+.pestana {
+  min-width:0 !important;
+  flex:1 1 0;
+  max-width:240px;
+  padding:12px 16px !important;
+  border:1px solid rgba(255,255,255,.12) !important;
+  border-radius:16px !important;
+  background:rgba(255,255,255,.035) !important;
+  box-shadow:none !important;
+  transform:none !important;
+  transition:.2s ease !important;
+}
+.pestana:hover { transform:translateY(-2px) !important; }
+.pestana.activa {
+  border-color:currentColor !important;
+  background:rgba(255,255,255,.075) !important;
+  box-shadow:0 8px 28px rgba(0,0,0,.28) !important;
+}
+.pestana-icon { font-size:1.45rem !important; }
+.pestana-text { font-size:.82rem !important; letter-spacing:.08em !important; }
+
+.contenido {
+  position:relative !important;
+  padding:0 !important;
+  overflow-y:auto !important;
+}
+.panel {
+  display:none !important;
+  min-height:100%;
+  padding:24px !important;
+  animation:sectionIn .22s ease;
+}
+.panel.activo {
+  display:block !important;
+}
+@keyframes sectionIn {
+  from { opacity:0; transform:translateY(8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* Cabecera de cada apartado */
+.section-topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:24px;
+  padding:18px 20px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:20px;
+  background:rgba(255,255,255,.035);
+}
+.section-topbar-info { display:flex; align-items:center; gap:14px; min-width:0; }
+.section-topbar-icon { font-size:2rem; line-height:1; }
+.section-topbar h2 {
+  margin:0;
+  font-family:'Impact','Arial Black',system-ui,sans-serif;
+  font-size:clamp(1.7rem,3vw,2.5rem);
+  letter-spacing:.04em;
+}
+.section-close {
+  flex:0 0 auto;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.16);
+  background:#101010;
+  color:#fff;
+  font-size:1.35rem;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:.2s ease;
+}
+.section-close:hover {
+  transform:scale(1.06);
+  border-color:#fff;
+  background:#181818;
+}
+
+/* En la vista cerrada, las categorías son la única navegación */
+.catalog-home {
+  min-height:100%;
+  padding:28px;
+}
+.catalog-home-title {
+  text-align:center;
+  margin-bottom:24px;
+}
+.catalog-home-title h2 {
+  font-family:'Impact','Arial Black',system-ui,sans-serif;
+  font-size:clamp(2rem,5vw,3.6rem);
+  letter-spacing:.04em;
+  margin-bottom:6px;
+}
+.catalog-home-title p { color:#888; font-size:.95rem; }
+.section-launcher {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:16px;
+  max-width:1100px;
+  margin:0 auto;
+}
+.section-launcher button {
+  min-height:150px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  color:#fff;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  transition:.22s ease;
+}
+.section-launcher button:hover {
+  transform:translateY(-4px);
+  border-color:currentColor;
+  box-shadow:0 14px 35px rgba(0,0,0,.3);
+}
+.launcher-icon { font-size:3rem; }
+.launcher-name {
+  font-family:'Impact','Arial Black',system-ui,sans-serif;
+  font-size:1.1rem;
+  letter-spacing:.07em;
+}
+@media(max-width:700px) {
+  .pestanas-wrapper { display:none !important; }
+  .panel { padding:14px !important; }
+  .section-launcher { grid-template-columns:repeat(2,1fr); gap:10px; }
+  .section-launcher button { min-height:125px; border-radius:18px; }
+  .catalog-home { padding:18px; }
+}
+
+
+/* V5.1 — navegación de carta simple: una categoría por pantalla */
+.v5-menu-single { min-height: calc(100vh - 110px); }
+.v5-menu-single .v5-menuhead { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); }
+.v5-close { width: 58px !important; height: 58px !important; border-radius: 50% !important; font-size: 2.2rem !important; line-height: 1 !important; display:flex; align-items:center; justify-content:center; padding:0 !important; }
+.v5-menu-single .v5-products { padding-bottom: 100px; }
 </style>    <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#FF1738">
     <link rel="apple-touch-icon" href="./images/icon-192.png">
@@ -102,7 +261,7 @@ const MASTER=[
 {name:'MENÚ DOBLE V8',desc:'Doble smash + patatas + bebida.',price:'18,00 €'}]}
 ];
 let data=JSON.parse(localStorage.getItem(KEY)||'null')||MASTER;
-let active=0,adminSec=0;
+let active=null,adminSec=0;
 function save(){localStorage.setItem(KEY,JSON.stringify(data));}
 function esc(s){return String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
 
@@ -110,106 +269,85 @@ function render(){
   const root=document.getElementById('v5App');
   if(!root)return;
 
+  // HOME: solo categorías. No hay una segunda barra de categorías.
+  if(active===null){
+    root.innerHTML=`
+      <div class="v5-shell">
+        <header class="v5-top">
+          <button class="v5-brand" onclick="v5Home()"><span class="v5-v8">V8</span><span class="v5-brandtext"><b>SMASH</b><small>BURGER</small></span></button>
+          <div class="v5-live"><i></i> CARTA DIGITAL</div>
+          <button class="v5-gear" onclick="openLogin()">⚙</button>
+        </header>
+        <main class="v5-scroll">
+          <section class="v5-hero" id="v5Hero">
+            <div class="v5-noise"></div><div class="v5-grid"></div><div class="v5-orb orb1"></div><div class="v5-orb orb2"></div>
+            <div class="v5-hero-copy">
+              <span class="v5-kicker">BORN IN IGUALADA · SMASHED FRESH</span>
+              <h1>MENOS<br><em>ES MÁS.</em></h1>
+              <p>Carne smash, queso fundido y pan tostado. Todo al momento.</p>
+              <span class="v5-cta">ELIGE TU CARTA <span>↓</span></span>
+            </div>
+            <div class="v5-giant">V8</div>
+          </section>
+          <section class="v5-explore" id="v5Categories">
+            <div class="v5-heading"><div><span>01 / CARTA</span><h2>ELIGE TU<br><strong>PARADA.</strong></h2></div><p>${data.length} secciones<br>para elegir.</p></div>
+            <div class="v5-catgrid">
+              ${data.map((x,i)=>{
+                const first=x.items&&x.items[0], img=first&&first.img;
+                return `<button class="v5-cat c${i%4}" onclick="v5GoCategory(${i})">
+                  <div class="v5-catimg" ${img?`style="background-image:url('${img}')"`:''}></div><div class="v5-catshade"></div>
+                  <span class="v5-catnum">${String(i+1).padStart(2,'0')}</span>
+                  <div class="v5-catinfo"><span>${x.icon||'◆'}</span><h3>${esc(x.name)}</h3><small>${(x.items||[]).length} PRODUCTOS <b>→</b></small></div>
+                </button>`;
+              }).join('')}
+            </div>
+          </section>
+        </main>
+        <nav class="v5-bottom"><button class="active" onclick="v5Home()"><span>⌂</span><small>INICIO</small></button><div>V8</div><button onclick="openLogin()"><span>⚙</span><small>ADMIN</small></button></nav>
+      </div>`;
+    return;
+  }
+
+  // CATEGORY: una sola sección abierta, sin barra de categorías duplicada.
   const s=data[active]||data[0];
   root.innerHTML=`
     <div class="v5-shell">
       <header class="v5-top">
-        <button class="v5-brand" onclick="v5Home()">
-          <span class="v5-v8">V8</span>
-          <span class="v5-brandtext"><b>SMASH</b><small>BURGER</small></span>
-        </button>
-        <div class="v5-live"><i></i> CARTA DIGITAL</div>
+        <button class="v5-brand" onclick="v5Home()"><span class="v5-v8">V8</span><span class="v5-brandtext"><b>SMASH</b><small>BURGER</small></span></button>
+        <div class="v5-live"><i></i> ${esc(s.name)}</div>
         <button class="v5-gear" onclick="openLogin()">⚙</button>
       </header>
-
       <main class="v5-scroll">
-        <section class="v5-hero" id="v5Hero">
-          <div class="v5-noise"></div>
-          <div class="v5-grid"></div>
-          <div class="v5-orb orb1"></div>
-          <div class="v5-orb orb2"></div>
-          <div class="v5-hero-copy">
-            <span class="v5-kicker">BORN IN IGUALADA · SMASHED FRESH</span>
-            <h1>MENOS<br><em>ES MÁS.</em></h1>
-            <p>Carne smash, queso fundido y pan tostado. Todo al momento.</p>
-            <button class="v5-cta" onclick="v5GoCategory(0)">ABRIR CARTA <span>↗</span></button>
-          </div>
-          <div class="v5-giant">V8</div>
-          <div class="v5-scrollhint">DESLIZA PARA EXPLORAR <span>↓</span></div>
-        </section>
-
-        <section class="v5-explore" id="v5Categories">
-          <div class="v5-heading">
-            <div><span>01 / CATEGORÍAS</span><h2>ELIGE TU<br><strong>PARADA.</strong></h2></div>
-            <p>${data.length} secciones<br>para montar tu ruta.</p>
-          </div>
-          <div class="v5-catgrid">
-            ${data.map((x,i)=>{
-              const first=x.items&&x.items[0];
-              const img=first&&first.img;
-              return `
-              <button class="v5-cat c${i%4}" onclick="v5GoCategory(${i})">
-                <div class="v5-catimg" ${img?`style="background-image:url('${img}')"`:''}></div>
-                <div class="v5-catshade"></div>
-                <span class="v5-catnum">${String(i+1).padStart(2,'0')}</span>
-                <div class="v5-catinfo">
-                  <span>${x.icon||'◆'}</span>
-                  <h3>${esc(x.name)}</h3>
-                  <small>${(x.items||[]).length} PRODUCTOS <b>↗</b></small>
-                </div>
-              </button>`;
-            }).join('')}
-          </div>
-        </section>
-
-        <section class="v5-menu" id="v5Menu">
+        <section class="v5-menu v5-menu-single" id="v5Menu">
           <div class="v5-menuhead">
-            <button class="v5-back" onclick="v5Home()">← INICIO</button>
+            <button class="v5-back v5-close" onclick="v5Home()" aria-label="Cerrar sección">×</button>
             <div><span>02 / CARTA</span><h2>${s.icon||''} ${esc(s.name)}</h2></div>
             <strong>${(s.items||[]).length}<small>ITEMS</small></strong>
           </div>
-
-          <div class="v5-tabs">
-            ${data.map((x,i)=>`<button class="${i===active?'active':''}" onclick="v5GoCategory(${i})"><span>${x.icon}</span>${esc(x.name)}</button>`).join('')}
-          </div>
-
           <div class="v5-products">
-            ${(s.items||[]).map((x,i)=>`
-              <article class="v5-product" onclick="openProduct(${i})">
-                <div class="v5-photo">
-                  ${x.img?`<img src="${x.img}" alt="">`:`<div class="v5-placeholder">${s.icon||'V8'}</div>`}
-                  ${x.best?'<label>★ BEST SELLER</label>':''}
-                  <span class="v5-index">${String(i+1).padStart(2,'0')}</span>
-                  <button onclick="event.stopPropagation();openProduct(${i})">↗</button>
-                </div>
-                <div class="v5-productbody">
-                  <div><h3>${esc(x.name)}</h3><p>${esc(x.desc||'')}</p></div>
-                  <b>${esc(x.price||'')}</b>
-                </div>
-              </article>
-            `).join('')}
+            ${(s.items||[]).map((x,i)=>`<article class="v5-product" onclick="openProduct(${i})">
+              <div class="v5-photo">${x.img?`<img src="${x.img}" alt="${esc(x.name)}">`:`<div class="v5-placeholder">${s.icon||'V8'}</div>`}${x.best?'<label>★ BEST SELLER</label>':''}<span class="v5-index">${String(i+1).padStart(2,'0')}</span><button onclick="event.stopPropagation();openProduct(${i})">↗</button></div>
+              <div class="v5-productbody"><div><h3>${esc(x.name)}</h3><p>${esc(x.desc||'')}</p></div><b>${esc(x.price||'')}</b></div>
+            </article>`).join('')}
           </div>
         </section>
       </main>
-
-      <nav class="v5-bottom">
-        <button onclick="v5Home()"><span>⌂</span><small>INICIO</small></button>
-        <button class="active" onclick="v5GoCategory(${active})"><span>☰</span><small>CARTA</small></button>
-        <div>V8</div>
-        <button onclick="document.getElementById('v5Categories').scrollIntoView({behavior:'smooth'})"><span>◈</span><small>CATEGORÍAS</small></button>
-        <button onclick="openLogin()"><span>⚙</span><small>ADMIN</small></button>
-      </nav>
+      <nav class="v5-bottom"><button onclick="v5Home()"><span>×</span><small>CERRAR</small></button><div>V8</div><button onclick="openLogin()"><span>⚙</span><small>ADMIN</small></button></nav>
     </div>`;
 }
 
 function v5GoCategory(i){
+  if(!data[i]) return;
   active=i;
   render();
-  requestAnimationFrame(()=>document.getElementById('v5Menu')?.scrollIntoView({behavior:'smooth',block:'start'}));
+  window.scrollTo(0,0);
+  document.querySelector('.v5-scroll')?.scrollTo({top:0,behavior:'instant'});
 }
 function v5Home(){
+  active=null;
   render();
-  requestAnimationFrame(()=>document.getElementById('v5Hero')?.scrollIntoView({behavior:'smooth',block:'start'}));
+  window.scrollTo(0,0);
+  document.querySelector('.v5-scroll')?.scrollTo({top:0,behavior:'instant'});
 }
 function openProduct(i){let x=data[active].items[i];document.getElementById('mi').src=x.img||'';document.getElementById('mn').textContent=x.name;document.getElementById('md').textContent=x.desc;document.getElementById('mp').textContent=x.price;document.getElementById('modal').classList.add('show')}
 function closeModal(){document.getElementById('modal').classList.remove('show')}
