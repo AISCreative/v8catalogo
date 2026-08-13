@@ -45,6 +45,41 @@ button{font:inherit;color:inherit}
 .admin-hint{display:flex;justify-content:space-between;gap:8px;color:#666;font-size:.68rem;margin-top:5px}
 .admin-hint strong{color:#ff1738}
 
+
+/* ===== V5.2 · LOCALES ===== */
+.locations-view{min-height:100%;padding:42px 7vw 110px;background:
+  radial-gradient(circle at 85% 8%,rgba(255,23,56,.10),transparent 28%),
+  radial-gradient(circle at 8% 90%,rgba(0,191,255,.07),transparent 30%),#080809}
+.locations-head{max-width:1100px;margin:0 auto 28px}
+.locations-kicker{font-size:.58rem;letter-spacing:.3em;color:var(--cyan);font-weight:900}
+.locations-head h2{font:900 clamp(2.6rem,6vw,5.4rem)/.85 Impact,Arial Black,sans-serif;letter-spacing:-.045em;margin:12px 0}
+.locations-head h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.7)}
+.locations-head p{max-width:650px;color:#777;line-height:1.6;font-size:.78rem}
+.locations-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.location-card{position:relative;overflow:hidden;min-height:390px;border:1px solid rgba(255,255,255,.10);border-radius:28px;background:#101012;box-shadow:0 25px 70px rgba(0,0,0,.35)}
+.location-card::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(120deg,rgba(255,23,56,.13),transparent 42%),
+ radial-gradient(circle at 90% 20%,rgba(0,191,255,.10),transparent 25%);pointer-events:none}
+.location-main{position:relative;z-index:2;padding:34px;min-height:390px;display:flex;flex-direction:column;justify-content:space-between}
+.location-top{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.location-status{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border-radius:999px;background:rgba(255,23,56,.10);border:1px solid rgba(255,23,56,.28);color:#ff6b7e;font-size:.52rem;font-weight:900;letter-spacing:.13em}
+.location-status i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+.location-number{font:italic 900 4rem Impact;color:rgba(255,255,255,.06);line-height:.8}
+.location-main h3{font:900 clamp(2.3rem,5vw,4.8rem)/.85 Impact,Arial Black,sans-serif;letter-spacing:-.03em;margin:20px 0 10px}
+.location-main h3 span{color:var(--red)}
+.location-sub{color:#aaa;font-size:.72rem;letter-spacing:.05em}
+.location-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.location-meta div{padding:14px;border:1px solid rgba(255,255,255,.07);border-radius:14px;background:rgba(255,255,255,.025)}
+.location-meta small{display:block;color:#555;font-size:.46rem;letter-spacing:.18em;font-weight:900;margin-bottom:6px}
+.location-meta b{font-size:.68rem}
+.location-coming{margin-top:18px;padding:14px 16px;border-radius:15px;background:linear-gradient(90deg,rgba(255,23,56,.11),rgba(255,0,140,.04));border:1px solid rgba(255,23,56,.18);color:#bbb;font-size:.65rem;line-height:1.5}
+.location-coming strong{color:#fff}
+.location-decoration{position:absolute;right:-35px;bottom:-70px;font:italic 900 15rem Impact;color:rgba(255,255,255,.025);transform:rotate(-8deg)}
+@media(max-width:700px){
+ .locations-view{padding:24px 16px 100px}.location-main{padding:25px;min-height:430px}
+ .location-meta{grid-template-columns:1fr}.location-number{font-size:3rem}.location-main h3{font-size:3.2rem}
+}
+
 @media(max-width:900px){.v5-hero{padding:9vw 7vw}.v5-giant{display:none}.v5-catgrid{grid-template-columns:1fr 1fr}.v5-cat,.v5-cat:nth-child(n){grid-column:span 1;height:220px}.v5-products{grid-template-columns:repeat(2,minmax(0,1fr))}.v5-photo{height:230px}}
 @media(max-width:560px){.v5-live{display:none}.v5-top{padding:0 15px}.v5-explore,.v5-menu{padding-left:16px;padding-right:16px}.v5-heading p{display:none}.v5-catgrid{grid-template-columns:1fr}.v5-cat,.v5-cat:nth-child(n){grid-column:span 1;height:230px}.v5-products{grid-template-columns:1fr}.v5-photo{height:300px}.v5-bottom{gap:2px}.v5-bottom button{min-width:62px}.modalbox{grid-template-columns:1fr}.modalimg{height:48vh;min-height:0}.modalinfo{padding:25px}}
 
@@ -289,7 +324,7 @@ const MASTER=[
 {name:'MENÚ DOBLE V8',desc:'Doble smash + patatas + bebida.',price:'18,00 €'}]}
 ];
 let data=JSON.parse(localStorage.getItem(KEY)||'null')||MASTER;
-let active=null,adminSec=0;
+let active=null,adminSec=0,view='home';
 function save(){localStorage.setItem(KEY,JSON.stringify(data));}
 function esc(s){return String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
 
@@ -298,6 +333,55 @@ function render(){
   if(!root)return;
 
   // HOME: solo categorías. No hay una segunda barra de categorías.
+  if(view==='locations'){
+    root.innerHTML=`
+      <div class="v5-shell">
+        <header class="v5-top">
+          <button class="v5-brand" onclick="v5Home()"><span class="v5-v8">V8</span><span class="v5-brandtext"><b>SMASH</b><small>BURGER</small></span></button>
+          <div class="v5-live"><i></i> LOCALES</div>
+          <button class="v5-gear" onclick="openLogin()">⚙</button>
+        </header>
+        <main class="v5-scroll">
+          <section class="locations-view">
+            <div class="locations-head">
+              <span class="locations-kicker">V8 SMASH BURGER · NUESTRAS PARADAS</span>
+              <h2>ENCUÉNTRANOS<br><em>PRONTO.</em></h2>
+              <p>Estamos preparando nuevas paradas para llevar el smash de V8 a más sitios. Aquí encontrarás nuestros locales, su estado y toda la información cuando estén listos.</p>
+            </div>
+            <div class="locations-grid">
+              <article class="location-card">
+                <div class="location-decoration">V8</div>
+                <div class="location-main">
+                  <div>
+                    <div class="location-top">
+                      <span class="location-status"><i></i> ABIERTO PRÓXIMAMENTE</span>
+                      <span class="location-number">01</span>
+                    </div>
+                    <h3>BARCELONA <span>·</span></h3>
+                    <div class="location-sub">PRIMERA PARADA V8 · BARCELONA, CATALUNYA</div>
+                    <div class="location-meta">
+                      <div><small>ESTADO</small><b>Próximamente</b></div>
+                      <div><small>CIUDAD</small><b>Barcelona</b></div>
+                      <div><small>FORMATO</small><b>Smash Burger</b></div>
+                    </div>
+                    <div class="location-coming"><strong>Estamos preparando el local.</strong> Muy pronto publicaremos la dirección exacta, horario y la fecha de apertura. Guarda V8 en tu radar.</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;color:#555;font-size:.5rem;letter-spacing:.16em;font-weight:900">V8 SMASH BURGER <span style="color:var(--red)">●</span> BARCELONA</div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </main>
+        <nav class="v5-bottom">
+          <button onclick="v5Home()"><span>⌂</span><small>INICIO</small></button>
+          <button class="active" onclick="v5Locations()"><span>⌖</span><small>LOCALES</small></button>
+          <div>V8</div>
+          <button onclick="openLogin()"><span>⚙</span><small>ADMIN</small></button>
+        </nav>
+      </div>`;
+    return;
+  }
+
   if(active===null){
     root.innerHTML=`
       <div class="v5-shell">
@@ -331,7 +415,7 @@ function render(){
             </div>
           </section>
         </main>
-        <nav class="v5-bottom"><button class="active" onclick="v5Home()"><span>⌂</span><small>INICIO</small></button><div>V8</div><button onclick="openLogin()"><span>⚙</span><small>ADMIN</small></button></nav>
+        <nav class="v5-bottom"><button class="active" onclick="v5Home()"><span>⌂</span><small>INICIO</small></button><button onclick="v5Locations()"><span>⌖</span><small>LOCALES</small></button><div>V8</div><button onclick="openLogin()"><span>⚙</span><small>ADMIN</small></button></nav>
       </div>`;
     return;
   }
@@ -366,23 +450,33 @@ function render(){
           </div>
         </section>
       </main>
-      <nav class="v5-bottom"><button onclick="v5Home()"><span>×</span><small>CERRAR</small></button><div>V8</div><button onclick="openLogin()"><span>⚙</span><small>ADMIN</small></button></nav>
+      <nav class="v5-bottom"><button onclick="v5Home()"><span>×</span><small>CERRAR</small></button><button onclick="v5Locations()"><span>⌖</span><small>LOCALES</small></button><div>V8</div><button onclick="openLogin()"><span>⚙</span><small>ADMIN</small></button></nav>
     </div>`;
 }
 
 function v5GoCategory(i){
   if(!data[i]) return;
+  view='home';
   active=i;
   render();
   window.scrollTo(0,0);
   document.querySelector('.v5-scroll')?.scrollTo({top:0,behavior:'instant'});
 }
 function v5Home(){
+  view='home';
   active=null;
   render();
   window.scrollTo(0,0);
   document.querySelector('.v5-scroll')?.scrollTo({top:0,behavior:'instant'});
 }
+function v5Locations(){
+  view='locations';
+  active=null;
+  render();
+  window.scrollTo(0,0);
+  document.querySelector('.v5-scroll')?.scrollTo({top:0,behavior:'instant'});
+}
+
 function openProduct(i){
   const s=data[active];
   const x=s.items[i];
