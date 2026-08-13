@@ -40,6 +40,11 @@ button{font:inherit;color:inherit}
 .modal{display:none;position:fixed;inset:0;background:rgba(3,3,4,.92);backdrop-filter:blur(25px);z-index:1000;align-items:center;justify-content:center}.modal.show{display:flex}.modalbox{width:min(900px,92vw);max-height:88vh;display:grid;grid-template-columns:1.2fr .8fr;background:#101012;border:1px solid rgba(255,255,255,.12);border-radius:26px;overflow:hidden;box-shadow:0 35px 100px rgba(0,0,0,.8)}.modalimg{min-height:430px;background:#151518}.modalimg img{width:100%;height:100%;object-fit:cover}.modalinfo{padding:42px;display:flex;flex-direction:column;justify-content:center}.modalinfo>span{font-size:.55rem;letter-spacing:.25em;color:var(--cyan);font-weight:900}.modalinfo h2{font-size:2.4rem;margin:14px 0}.modalinfo p{color:#888;line-height:1.6}.modalprice{display:inline-block;margin-top:25px;background:var(--red);padding:12px 18px;border-radius:10px;font-weight:900;width:max-content}.close{position:fixed;right:25px;top:25px;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#101012;font-size:1.8rem;cursor:pointer;z-index:1001}
 /* Admin */
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);backdrop-filter:blur(20px);z-index:2000;padding:25px;overflow:auto}.overlay.show{display:block}.login{width:min(430px,94vw);margin:12vh auto;background:#101012;border:1px solid rgba(255,23,56,.45);border-radius:24px;padding:35px;text-align:center}.loginmark{font:italic 900 4rem Impact;color:var(--red)}.login h2{font-size:2rem;margin:4px 0}.login>p{color:#666;font-size:.75rem;margin-bottom:25px}.login input{width:100%;padding:16px;border-radius:12px;background:#070708;border:1px solid var(--line);color:white;margin-bottom:12px;text-align:center}.login .btn{padding:15px;border-radius:12px;border:1px solid var(--line);background:#151518;cursor:pointer}.login .primary{background:linear-gradient(135deg,var(--red),var(--pink));border:0;width:100%}.loginerr{display:none!important;color:var(--red)!important;margin:12px 0 0!important}.adminhead{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px;background:#101012;border:1px solid var(--line);border-radius:18px;margin-bottom:15px}.adminhead h2{font-size:1.4rem}.adminhead h2 span{color:var(--red)}.admin-actions{display:flex;gap:8px}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.admin-tabs button{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#101012;color:#999;cursor:pointer}.admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.admin-card{background:#101012;border:1px solid var(--line);border-radius:18px;padding:12px}.admin-card img{width:100%;height:160px;object-fit:cover;border-radius:12px;background:#151518}.admin-card input{width:100%;padding:10px;margin-top:8px;background:#070708;border:1px solid var(--line);border-radius:9px;color:white}.admin-card button{padding:10px;border:0;border-radius:9px;margin-top:8px;cursor:pointer}.admin-card .danger{background:var(--red);width:100%}
+.admin-card textarea.admin-desc{width:100%;min-height:92px;resize:vertical;padding:10px;margin-top:8px;background:#070708;border:1px solid var(--line);border-radius:9px;color:#fff;font:inherit;line-height:1.4}
+.admin-card textarea.admin-desc:focus,.admin-card input:focus{outline:none;border-color:#ff1738;box-shadow:0 0 0 2px rgba(255,23,56,.08)}
+.admin-hint{display:flex;justify-content:space-between;gap:8px;color:#666;font-size:.68rem;margin-top:5px}
+.admin-hint strong{color:#ff1738}
+
 @media(max-width:900px){.v5-hero{padding:9vw 7vw}.v5-giant{display:none}.v5-catgrid{grid-template-columns:1fr 1fr}.v5-cat,.v5-cat:nth-child(n){grid-column:span 1;height:220px}.v5-products{grid-template-columns:repeat(2,minmax(0,1fr))}.v5-photo{height:230px}}
 @media(max-width:560px){.v5-live{display:none}.v5-top{padding:0 15px}.v5-explore,.v5-menu{padding-left:16px;padding-right:16px}.v5-heading p{display:none}.v5-catgrid{grid-template-columns:1fr}.v5-cat,.v5-cat:nth-child(n){grid-column:span 1;height:230px}.v5-products{grid-template-columns:1fr}.v5-photo{height:300px}.v5-bottom{gap:2px}.v5-bottom button{min-width:62px}.modalbox{grid-template-columns:1fr}.modalimg{height:48vh;min-height:0}.modalinfo{padding:25px}}
 
@@ -201,6 +206,17 @@ button{font:inherit;color:inherit}
 .v5-menu-single .v5-menuhead { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); }
 .v5-close { width: 58px !important; height: 58px !important; border-radius: 50% !important; font-size: 2.2rem !important; line-height: 1 !important; display:flex; align-items:center; justify-content:center; padding:0 !important; }
 .v5-menu-single .v5-products { padding-bottom: 100px; }
+.modalbadge{position:absolute;left:16px;bottom:16px;padding:8px 12px;border-radius:999px;background:linear-gradient(135deg,#ff1738,#ff008c);color:#fff;font-size:.68rem;font-weight:900;letter-spacing:.08em;box-shadow:0 8px 25px rgba(255,23,56,.3)}
+.modaldivider{height:1px;background:linear-gradient(90deg,#ff1738,#ff008c,transparent);margin:14px 0 16px}
+.modalbottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+.modalclosebtn{border:1px solid rgba(255,255,255,.12);background:#151518;color:#fff;border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer}
+.modalinfo p{white-space:pre-line}
+@media(max-width:700px){
+  .modalbox{width:min(94vw,560px);max-height:90vh;overflow:auto}
+  .modalbottom{align-items:stretch;flex-direction:column}
+  .modalclosebtn{width:100%}
+}
+
 </style>    <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#FF1738">
     <link rel="apple-touch-icon" href="./images/icon-192.png">
@@ -211,10 +227,22 @@ button{font:inherit;color:inherit}
 <body>
   <div id="v5App"></div>
   <div class="modal" id="modal" onclick="closeModal()">
-    <button class="close">×</button>
+    <button class="close" aria-label="Cerrar">×</button>
     <div class="modalbox" onclick="event.stopPropagation()">
-      <div class="modalimg"><img id="mi"></div>
-      <div class="modalinfo"><span>V8 SMASH BURGER</span><h2 id="mn"></h2><p id="md"></p><div class="modalprice" id="mp"></div></div>
+      <div class="modalimg">
+        <img id="mi" alt="">
+        <div class="modalbadge" id="mb"></div>
+      </div>
+      <div class="modalinfo">
+        <span id="mc">V8 SMASH BURGER</span>
+        <h2 id="mn"></h2>
+        <div class="modaldivider"></div>
+        <p id="md"></p>
+        <div class="modalbottom">
+          <div class="modalprice" id="mp"></div>
+          <button class="modalclosebtn" onclick="closeModal()">CERRAR ×</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -327,7 +355,13 @@ function render(){
           <div class="v5-products">
             ${(s.items||[]).map((x,i)=>`<article class="v5-product" onclick="openProduct(${i})">
               <div class="v5-photo">${x.img?`<img src="${x.img}" alt="${esc(x.name)}">`:`<div class="v5-placeholder">${s.icon||'V8'}</div>`}${x.best?'<label>★ BEST SELLER</label>':''}<span class="v5-index">${String(i+1).padStart(2,'0')}</span><button onclick="event.stopPropagation();openProduct(${i})">↗</button></div>
-              <div class="v5-productbody"><div><h3>${esc(x.name)}</h3><p>${esc(x.desc||'')}</p></div><b>${esc(x.price||'')}</b></div>
+              <div class="v5-productbody">
+  <div>
+    <h3>${esc(x.name)}</h3>
+    <p class="v5-product-desc">${esc(x.desc || 'Sin descripción disponible.')}</p>
+  </div>
+  <b>${esc(x.price||'')}</b>
+</div>
             </article>`).join('')}
           </div>
         </section>
@@ -349,7 +383,20 @@ function v5Home(){
   window.scrollTo(0,0);
   document.querySelector('.v5-scroll')?.scrollTo({top:0,behavior:'instant'});
 }
-function openProduct(i){let x=data[active].items[i];document.getElementById('mi').src=x.img||'';document.getElementById('mn').textContent=x.name;document.getElementById('md').textContent=x.desc;document.getElementById('mp').textContent=x.price;document.getElementById('modal').classList.add('show')}
+function openProduct(i){
+  const s=data[active];
+  const x=s.items[i];
+  document.getElementById('mi').src=x.img||'';
+  document.getElementById('mi').alt=x.name||'Producto V8';
+  document.getElementById('mn').textContent=x.name||'Producto V8';
+  document.getElementById('mc').textContent=(s.icon||'◆')+'  '+s.name;
+  document.getElementById('md').textContent=x.desc||'Sin descripción disponible.';
+  document.getElementById('mp').textContent=x.price||'';
+  const badge=document.getElementById('mb');
+  badge.textContent=x.best?'★ BEST SELLER':'';
+  badge.style.display=x.best?'inline-flex':'none';
+  document.getElementById('modal').classList.add('show');
+}
 function closeModal(){document.getElementById('modal').classList.remove('show')}
 function openLogin(){document.getElementById('login').classList.add('show');document.getElementById('pass').focus()}
 function closeLogin(){document.getElementById('login').classList.remove('show')}
@@ -358,12 +405,28 @@ function openAdmin(){document.getElementById('admin').classList.add('show');rend
 function closeAdmin(){document.getElementById('admin').classList.remove('show');render()}
 function renderAdmin(){
  document.getElementById('atabs').innerHTML=data.map((s,i)=>`<button onclick="adminSec=${i};renderAdmin()" style="${i===adminSec?'border-color:#ff1738;color:#fff':''}">${s.icon} ${esc(s.name)}</button>`).join('');
- const s=data[adminSec];document.getElementById('adminContent').innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><button class="btn primary" onclick="addItem()">＋ PRODUCTO</button><button class="btn" onclick="renameSection()">✎ EDITAR SECCIÓN</button><button class="btn" onclick="deleteSection()">🗑 ELIMINAR SECCIÓN</button></div><div class="admin-grid">${s.items.map((x,i)=>`<div class="admin-card"><img src="${x.img||''}" onerror="this.style.display='none'"><input value="${esc(x.name)}" onchange="edit(${i},'name',this.value)" placeholder="Nombre"><input value="${esc(x.desc)}" onchange="edit(${i},'desc',this.value)" placeholder="Descripción"><input value="${esc(x.price)}" onchange="edit(${i},'price',this.value)" placeholder="Precio"><input type="file" accept="image/*" onchange="photo(${i},this.files[0])"><button class="danger" onclick="delItem(${i})">ELIMINAR</button></div>`).join('')}</div>`;
+ const s=data[adminSec];document.getElementById('adminContent').innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><button class="btn primary" onclick="addItem()">＋ PRODUCTO</button><button class="btn" onclick="renameSection()">✎ EDITAR SECCIÓN</button><button class="btn" onclick="deleteSection()">🗑 ELIMINAR SECCIÓN</button></div><div class="admin-grid">${s.items.map((x,i)=>`<div class="admin-card"><img src="${x.img||''}" onerror="this.style.display='none'"><input value="${esc(x.name)}" onchange="edit(${i},'name',this.value)" placeholder="Nombre del producto">
+<textarea class="admin-desc" oninput="editDesc(${i},this.value)" placeholder="Descripción del producto">${esc(x.desc || '')}</textarea>
+<input value="${esc(x.price)}" onchange="edit(${i},'price',this.value)" placeholder="Precio">
+<div class="admin-hint"><span>Descripción visible en la carta</span><strong id="count-${i}">${String(x.desc||'').length}/180</strong></div>
+<input type="file" accept="image/*" onchange="photo(${i},this.files[0])">
+<button class="danger" onclick="delItem(${i})">ELIMINAR</button></div>`).join('')}</div>`;
 }
+
+function editDesc(i,v){
+  if(!data[adminSec] || !data[adminSec].items[i]) return;
+  if(v.length>180) v=v.slice(0,180);
+  data[adminSec].items[i].desc=v;
+  save();
+  const c=document.getElementById('count-'+i);
+  if(c) c.textContent=v.length+'/180';
+  if(active===adminSec) render();
+}
+
 function edit(i,k,v){data[adminSec].items[i][k]=v;save();render()}
 function photo(i,file){if(!file)return;let r=new FileReader();r.onload=e=>{compress(e.target.result).then(src=>{data[adminSec].items[i].img=src;save();renderAdmin();render()})};r.readAsDataURL(file)}
 function compress(src){return new Promise(res=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),w=im.width,h=im.height;if(w>900){h*=900/w;w=900}c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',.78))};im.src=src})}
-function addItem(){data[adminSec].items.push({name:'NUEVA BURGER',desc:'Descripción del producto',price:'0,00 €'});save();renderAdmin();render()}
+function addItem(){data[adminSec].items.push({name:'NUEVO PRODUCTO',desc:'Escribe aquí la descripción del producto.',price:'0,00 €'});save();renderAdmin();render()}
 function delItem(i){if(confirm('¿Eliminar producto?')){data[adminSec].items.splice(i,1);save();renderAdmin();render()}}
 function addSection(){let n=prompt('Nombre de la sección');if(!n)return;let icon=prompt('Icono','🍔')||'📦';data.push({id:'s'+Date.now(),name:n.toUpperCase(),icon,items:[]});save();adminSec=data.length-1;renderAdmin();render()}
 function renameSection(){let n=prompt('Nuevo nombre',data[adminSec].name);if(n){data[adminSec].name=n.toUpperCase();save();renderAdmin();render()}}
